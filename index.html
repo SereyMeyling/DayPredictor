@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Day Predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="card">
+  <h1 class="title">What day is<br/>tomorrow?</h1>
+  <p class="subtitle">Type today's day and find out.</p>
+
+  <div class="input-group">
+    <input type="text" id="dayInput" placeholder="e.g. Monday" autocomplete="off" spellcheck="false"/>
+    <p class="error" id="error"></p>
+    <button id="predictBtn">Predict →</button>
+  </div>
+
+  <div id="steps"></div>
+
+  <div id="result">
+    <div class="result-eyebrow">Tomorrow is</div>
+    <div class="result-big" id="resultDay"></div>
+    <div class="result-trail" id="resultTrail"></div>
+    <button id="tryAgain">Try again</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf9f6;
+    color: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 2px 40px rgba(0, 0, 0, 0.07);
+}
+
+.title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 0.3rem;
+    line-height: 1.15;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #aaa;
+    font-weight: 300;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.8rem;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1.5px solid #ebebeb;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: #1a1a1a;
+    outline: none;
+    background: #faf9f6;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: #c4b5ff;
+    background: #fff;
+}
+
+input::placeholder {
+    color: #ccc;
+}
+
+#predictBtn {
+    width: 100%;
+    padding: 14px;
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#predictBtn:hover {
+    background: #2e2e2e;
+}
+
+#predictBtn:active {
+    transform: scale(0.98);
+}
+
+#predictBtn:disabled {
+    background: #ddd;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.error {
+    font-size: 12.5px;
+    color: #d07070;
+    padding-left: 2px;
+    min-height: 16px;
+}
+
+/* Steps list */
+#steps {
+    display: flex;
+    flex-direction: column;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f4f4f4;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.step:last-child {
+    border-bottom: none;
+}
+
+.step.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e5e0ff;
+    flex-shrink: 0;
+    transition: background 0.4s;
+}
+
+.step.done .dot {
+    background: #7c6fff;
+}
+
+.step-text {
+    font-size: 13.5px;
+    color: #999;
+    font-weight: 300;
+    flex: 1;
+    line-height: 1.4;
+}
+
+.step-text b {
+    font-weight: 500;
+    color: #555;
+}
+
+.check {
+    font-size: 12px;
+    color: transparent;
+    transition: color 0.3s;
+}
+
+.step.done .check {
+    color: #7c6fff;
+}
+
+/* Result */
+#result {
+    margin-top: 2rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    display: none;
+}
+
+#result.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.result-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #ccc;
+    margin-bottom: 0.5rem;
+}
+
+.result-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.4rem;
+    color: #7c6fff;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.result-trail {
+    font-size: 12px;
+    color: #ccc;
+    letter-spacing: 0.06em;
+    margin-bottom: 1.5rem;
+}
+
+#tryAgain {
+    background: none;
+    border: 1.5px solid #ebebeb;
+    border-radius: 10px;
+    padding: 9px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #aaa;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    display: none;
+}
+
+#tryAgain:hover {
+    border-color: #c4b5ff;
+    color: #7c6fff;
+}
+
+#tryAgain.visible {
+    display: inline-block;
+}
